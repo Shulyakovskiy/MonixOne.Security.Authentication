@@ -27,10 +27,9 @@ public static class PlatformAuthenticationServiceCollectionExtensions
         ArgumentNullException.ThrowIfNull(configuration);
         ArgumentNullException.ThrowIfNull(environment);
 
-        var options =
-            configuration
-                .GetSection(PlatformAuthenticationOptions.SectionName)
-                .Get<PlatformAuthenticationOptions>()
+        var options = configuration
+            .GetSection(PlatformAuthenticationOptions.SectionName)
+            .Get<PlatformAuthenticationOptions>()
             ?? new PlatformAuthenticationOptions();
         ValidateOrThrow(options, environment);
 
