@@ -160,17 +160,14 @@ public sealed class ServiceClientRegistrar
             if (_registeredGroups.Add(service.Group))
             {
                 var credentials = _clientCredentials ??= _createClientCredentials();
-                (_tokenManagement ??= _createTokenManagement()).AddClient(
-                    tokenClientName,
-                    client =>
-                    {
-                        client.TokenEndpoint = credentials.TokenEndpoint;
-                        client.ClientId = credentials.ClientId;
-                        client.ClientSecret = credentials.ClientSecret;
-                        client.ClientCredentialStyle = credentials.ClientCredentialStyle;
-                        client.Scope = Scope.Parse(string.Join(' ', service.Scopes));
-                    }
-                );
+                (_tokenManagement ??= _createTokenManagement()).AddClient(tokenClientName, client =>
+                {
+                    client.TokenEndpoint = credentials.TokenEndpoint;
+                    client.ClientId = credentials.ClientId;
+                    client.ClientSecret = credentials.ClientSecret;
+                    client.ClientCredentialStyle = credentials.ClientCredentialStyle;
+                    client.Scope = Scope.Parse(string.Join(' ', service.Scopes));
+                });
             }
 
             clientBuilder.AddClientCredentialsTokenHandler(tokenClientName);

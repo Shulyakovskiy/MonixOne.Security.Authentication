@@ -175,16 +175,14 @@ public sealed class PlatformAuthenticationServiceCollectionExtensionsTests
             CreateConfiguration(),
             new TestHostEnvironment("Production")
         );
-        services.Configure<JwtBearerOptions>(
-            JwtBearerDefaults.AuthenticationScheme,
-            options => options.Configuration = metadata
+        services.Configure<JwtBearerOptions>(JwtBearerDefaults.AuthenticationScheme, options =>
+            options.Configuration = metadata
         );
         services.AddAuthorization(options =>
         {
             options.AddScopePolicy("resource.read");
-            options.AddPolicy(
-                "tenant-access",
-                policy => policy.RequireScope("resource.read").RequireTenant("lkb")
+            options.AddPolicy("tenant-access", policy =>
+                policy.RequireScope("resource.read").RequireTenant("lkb")
             );
         });
         var claims = new List<Claim>
@@ -280,9 +278,8 @@ public sealed class PlatformAuthenticationServiceCollectionExtensionsTests
         services.AddSingleton<IConfiguration>(configuration);
         services.AddPlatformAuthentication(configuration, new TestHostEnvironment("Production"));
         services.AddUserTenantAuthorization();
-        services.Configure<JwtBearerOptions>(
-            JwtBearerDefaults.AuthenticationScheme,
-            options => options.Configuration = metadata
+        services.Configure<JwtBearerOptions>(JwtBearerDefaults.AuthenticationScheme, options =>
+            options.Configuration = metadata
         );
         services.AddAuthorization(options => options.AddScopePolicy("resource.read"));
         var claims = new List<Claim>

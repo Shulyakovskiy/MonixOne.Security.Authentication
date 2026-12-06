@@ -24,14 +24,12 @@ public static class BrowserLoginCorsExtensions
         ArgumentNullException.ThrowIfNull(configuration);
 
         return services.AddCors(options =>
-            options.AddPolicy(
-                PolicyName,
-                policy =>
-                    policy
-                        .WithOrigins(configuration.GetSection("Cors:Origins").Get<string[]>() ?? [])
-                        .WithMethods("POST")
-                        .WithHeaders("Content-Type")
-                        .AllowCredentials()
+            options.AddPolicy(PolicyName, policy =>
+                policy
+                    .WithOrigins(configuration.GetSection("Cors:Origins").Get<string[]>() ?? [])
+                    .WithMethods("POST")
+                    .WithHeaders("Content-Type")
+                    .AllowCredentials()
             )
         );
     }

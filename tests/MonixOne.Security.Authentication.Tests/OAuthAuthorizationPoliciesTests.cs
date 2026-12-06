@@ -172,9 +172,8 @@ public sealed class OAuthAuthorizationPoliciesTests
         {
             options.AddScopePolicy(RequiredScope);
             options.AddPolicy(TenantPolicy, policy => policy.RequireTenant(RequiredTenant));
-            options.AddPolicy(
-                TenantScopePolicy,
-                policy => policy.RequireScope(RequiredScope).RequireTenant(RequiredTenant)
+            options.AddPolicy(TenantScopePolicy, policy =>
+                policy.RequireScope(RequiredScope).RequireTenant(RequiredTenant)
             );
         });
         return services.BuildServiceProvider();
